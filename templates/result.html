@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}ผลการวิเคราะห์ – ThaiPlant AI{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card p-3 text-center">
+      <img src="{{ image_path }}" alt="uploaded" class="img-fluid rounded" />
+      <div class="mt-2 small text-muted">จังหวัด: {{ province }}</div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <h4 class="mb-3">ผลการวิเคราะห์ (Top-3)</h4>
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th>อันดับ</th><th>โรคพืช / คลาส</th><th class="text-end">ความมั่นใจ</th></tr>
+        </thead>
+        <tbody>
+        {% for r in results %}
+          <tr>
+            <td><span class="badge bg-success">{{ r.rank }}</span></td>
+            <td>{{ r.label }}</td>
+            <td class="text-end">{{ r.confidence }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <a href="/" class="btn btn-outline-success">⬅ กลับหน้าแรก</a>
+      <a href="/dashboard" class="btn btn-success">📊 ดูแดชบอร์ด</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

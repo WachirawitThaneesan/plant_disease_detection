@@ -1,0 +1,97 @@
+{
+  "total": 12,
+  "by_class": {
+    "Tomato___Late_blight": 10,
+    "Tomato___healthy": 1,
+    "Apple___Black_rot": 1
+  },
+  "by_province": {
+    "กรุงเทพมหานคร": 12
+  },
+  "recent": [
+    {
+      "timestamp": "2025-10-06 04:26:09",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "69.86%",
+      "filename": "20251006_042609_ef80fa2f-c46a-429d-a78a-b873bf6b27f9___RS_Late.B 6458.JPG"
+    },
+    {
+      "timestamp": "2025-10-06 10:41:27",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "69.82%",
+      "filename": "20251006_104126_c8e7747f-2f09-4cd3-851d-3d5c852c55a6___NREC_B.Spot 1823.JPG"
+    },
+    {
+      "timestamp": "2025-10-31 14:49:49",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "70.00%",
+      "filename": "20251031_144948_ec9e541f-ebe0-4985-8a34-26f9daf88b5d___RS_HL 5948.JPG"
+    },
+    {
+      "timestamp": "2025-10-31 14:50:12",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "69.69%",
+      "filename": "20251031_145012_e7a9a772-95f5-4bd4-ad34-831c3c47c024___RS_HL 9909.JPG"
+    },
+    {
+      "timestamp": "2025-10-31 14:50:30",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "69.85%",
+      "filename": "20251031_145030_f96987aa-d19d-415b-a68c-73a07a47d521___RS_HL 9736.JPG"
+    },
+    {
+      "timestamp": "2025-10-31 15:41:46",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "70.08%",
+      "filename": "20251031_154145_4a0a9092-e70e-4a73-bb51-4d83b3c90a38___GH_HL Leaf 195.JPG"
+    },
+    {
+      "timestamp": "2025-10-31 15:44:42",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "70.08%",
+      "filename": "20251031_154441_4a0a9092-e70e-4a73-bb51-4d83b3c90a38___GH_HL Leaf 195.JPG"
+    },
+    {
+      "timestamp": "2025-10-31 15:54:57",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___healthy",
+      "confidence": "98.81%",
+      "filename": "20251031_155457_e7a9a772-95f5-4bd4-ad34-831c3c47c024___RS_HL 9909.JPG"
+    },
+    {
+      "timestamp": "2025-10-31 15:56:18",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "68.21%",
+      "filename": "20251031_155618_Pest2377.jpg"
+    },
+    {
+      "timestamp": "2025-10-31 15:57:12",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "36.37%",
+      "filename": "20251031_155712_IMG_5808.jpg"
+    },
+    {
+      "timestamp": "2025-10-31 16:00:08",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Tomato___Late_blight",
+      "confidence": "21.26%",
+      "filename": "20251031_160007_Apple_Scab_on_leaf_24-12-21.jpg"
+    },
+    {
+      "timestamp": "2025-10-31 16:00:55",
+      "province": "กรุงเทพมหานคร",
+      "pred_class": "Apple___Black_rot",
+      "confidence": "22.64%",
+      "filename": "20251031_160055_AppleScab03.jpg"
+    }
+  ]
+}

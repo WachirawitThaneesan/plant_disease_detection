@@ -1,0 +1,8 @@
+flask==3.0.0
+werkzeug>=3.0.0
+pillow==10.3.0
+numpy==1.26.4
+# เลือกอย่างใดอย่างหนึ่ง (ตามที่คุณ deploy):
+tensorflow==2.18.0
+# หรือถ้าบนเซิร์ฟเวอร์เล็กๆ ใช้ tflite-runtime แทน (ลบ tensorflow ออก)
+# tflite-runtime==2.14.0

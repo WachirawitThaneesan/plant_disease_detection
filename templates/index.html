@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}อัปโหลดภาพ – ThaiPlant AI{% endblock %}
+{% block content %}
+<div class="row g-4 align-items-stretch">
+  <div class="col-lg-6">
+    <div class="card p-4 h-100">
+      <h4 class="mb-3">อัปโหลดภาพใบพืชจากมือถือ</h4>
+      <form action="/predict" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">เลือกจังหวัด (เพื่อสถิติ)</label>
+          <select class="form-select" name="province" required>
+            {% for p in provinces %}
+              <option value="{{p}}">{{p}}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">เลือกรูปภาพ (.jpg .jpeg .png)</label>
+          <input class="form-control" type="file" name="image" accept=".jpg,.jpeg,.png" required>
+          <div class="form-text">เคล็ดลับ: ถ่ายใบให้เต็มเฟรม แสงเพียงพอ ภาพคมชัด</div>
+        </div>
+        <button class="btn btn-success" type="submit">🔍 ทำนายโรคพืช</button>
+      </form>
+      <hr>
+      <div class="small text-muted">
+        หากต้องการทดสอบเร็ว ๆ แนะนำไฟล์จาก PlantVillage ที่คุ้นเคยกับโมเดล
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card p-4 h-100">
+      <h4 class="mb-3">ข้อมูลโมเดล</h4>
+      <ul class="mb-3">
+        <li>EfficientNet-B0 + MixUp + Label Smoothing</li>
+        <li>รองรับ TFLite: {{ model_type }}</li>
+        <li>Top-3 พร้อมเปอร์เซ็นต์ความมั่นใจ</li>
+        <li>บันทึกสถิติตามจังหวัดและคลาส</li>
+      </ul>
+      <div class="alert alert-info mb-0">
+        ถ้ายังไม่มี <b>model_fp16.tflite</b> หรือ <b>labels.json</b> กรุณาวางไฟล์ในโฟลเดอร์เดียวกับ <b>app.py</b>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

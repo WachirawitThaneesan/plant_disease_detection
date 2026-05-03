@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}แดชบอร์ดสถิติ – ThaiPlant AI{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card p-4 h-100">
+      <h5>สรุปภาพรวม</h5>
+      <p class="mb-1">จำนวนการทำนายทั้งหมด: <b>{{ stats.total }}</b></p>
+      <p class="mb-1">คลาสที่พบมากที่สุด:</p>
+      <div class="small text-muted">
+        {% if stats.by_class %}
+          <code>{{ (stats.by_class|dictsort(true, by='value'))[0][0] }}</code>
+        {% else %}
+          -
+        {% endif %}
+      </div>
+      <hr>
+      <div class="small text-muted">ล่าสุด ({{ stats.recent|length }} รายการ)</div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card p-4 h-100">
+      <h5>จำนวนตามคลาส (Top)</h5>
+      <canvas id="clsChart"></canvas>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card p-4 h-100">
+      <h5>จำนวนตามจังหวัด (Top)</h5>
+      <canvas id="provChart"></canvas>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card p-4 h-100">
+      <h5>รายการล่าสุด</h5>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead><tr><th>เวลา</th><th>จังหวัด</th><th>คลาส</th><th>ความมั่นใจ</th><th>ไฟล์</th></tr></thead>
+          <tbody>
+            {% for r in stats.recent|reverse %}
+              <tr>
+                <td>{{ r.timestamp }}</td>
+                <td>{{ r.province }}</td>
+                <td>{{ r.pred_class }}</td>
+                <td>{{ r.confidence }}</td>
+                <td class="text-truncate" style="max-width:200px">{{ r.filename }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="5" class="text-muted">ยังไม่มีข้อมูล</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const clsLabels = {{ cls_labels|tojson }};
+const clsValues = {{ cls_values|tojson }};
+const provLabels = {{ prov_labels|tojson }};
+const provValues = {{ prov_values|tojson }};
+
+new Chart(document.getElementById('clsChart'), {
+  type: 'bar',
+  data: { labels: clsLabels, datasets: [{ label: 'นับต่อคลาส', data: clsValues }] },
+  options: { responsive: true, plugins: { legend:{display:false} }, scales:{ x:{ticks:{autoSkip:false}} } }
+});
+
+new Chart(document.getElementById('provChart'), {
+  type: 'bar',
+  data: { labels: provLabels, datasets: [{ label: 'นับต่อจังหวัด', data: provValues }] },
+  options: { responsive: true, plugins: { legend:{display:false} } }
+});
+</script>
+{% endblock %}
